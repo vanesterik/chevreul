@@ -2,63 +2,65 @@
 
 # Froopyland
 
-**Froopyland** is a small command-line tool that features a TUI (Text User Interface) for browsing and exploring colors in a terminal. It is designed to be simple, fast, and easy to use, making it a quick draw tool in order to get that highlight or shade of color you are looking for when developing or designing.
+**Froopyland** is an MCP server for picking colors. It serves the 348 historical color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (the palettes on [colorcombinations.org](https://colorcombinations.org/)), and from any color it derives a shade, a highlight or an alternative. Since a chat can't show color, Froopyland renders each palette as an HTML page, which Claude publishes as an artifact for you to look at.
 
 ## Motivation
 
-More times than not, when developing frontend applications, I find myself needing to quickly find a shade, a highlight or an alternative based on a color I am using. I wanted to create a tool that would allow me to do this quickly and easily without having to open a browser or start an additional desktop application. With **Froopyland**, I can quickly find the color I need and copy it to my clipboard without any hassle - never leaving the terminal.
-
-There are many color tools out there, like 0to255, ColorHexa, etc. and these are great tools, but they are not as quick and easy to use as I would like them to be. (And don't get me started on the logins and ads that some of these sites have.) Just a simple, quick, and easy to use tool that I can use in my terminal is all I need. So I created **Froopyland**.
+More times than not, when developing frontend applications, I find myself needing a color palette, and then a shade, a highlight or an alternative of a color in it. Froopyland started as a terminal tool for the second half of that. As an MCP server it does both from any Claude session: start from one of Wada's combinations, which have aged remarkably well, and fine-tune from there without opening a browser full of logins and ads.
 
 ## Name
 
 The name **Froopyland** is an episode in the TV show *Rick and Morty*. In the episode, Rick takes Beth to one of his earlier creations, an artificially generated world called **Froopyland** which he created to sequester Beth, who clearly showed strong psychotic tendencies as a child, and protect their neighborhood. It sounds a bit bleak, but the episode is actually a very funny and entertaining one. The world is very colorful and vibrant, which is why I thought it would be a good name for this project.
 
+## What it can do
+
+| Tool | What it does |
+|---|---|
+| `get_combination` | Combination 1 to 348, with every color's name, hex, RGB, CMYK and Lab values |
+| `find_combinations_by_color` | The Wada colors closest to a given color (CIEDE2000), each with the combinations it appears in |
+| `search_colors` | Search Wada's 159 colors by name |
+| `random_combination` | A random combination, optionally of 2, 3 or 4 colors |
+| `list_combinations` | Browse the combinations page by page |
+| `color_range` | Hue (alternatives), chroma (saturation) or lightness (shades and highlights) steps from any color |
+| `render_palette` | A self-contained HTML palette page for a combination or a list of colors, optionally with a range under each color |
+
+Ask Claude something like *"Find a Wada palette around #3a86ff and show me lightness shades for each color"*. Claude finds the combinations, renders the page and publishes it as an artifact. Clicking any color on the page copies its hex code.
+
 ## Installation
 
-To install **Froopyland**, you can use the following methods:
+Froopyland needs [uv](https://docs.astral.sh/uv/). Clone the repository:
 
-### From Source
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/vanesterik/froopyland.git
-   cd froopyland
-   ```
-
-2. Build the application:
-   ```bash
-   go build -o bin/froopyland .
-   ```
-
-3. Move the binary to a directory in your PATH:
-   ```bash
-   mv bin/froopyland /usr/local/bin/
-   ```
-
-### Using Go Install
-
-If you have Go installed, you can use `go install`:
 ```bash
-go install github.com/vanesterik/froopyland@latest
+git clone https://github.com/vanesterik/froopyland.git
 ```
 
-This will install the `froopyland` binary in your Go bin directory. Make sure this directory is in your PATH.
+Then register it with Claude Code for every project, using the absolute path of your clone:
 
-## Usage
-
-To run **Froopyland**, simply execute the following command in your terminal:
 ```bash
-froopyland
+claude mcp add --scope user froopyland -- uv --directory /absolute/path/to/froopyland run froopyland
 ```
 
-![Screenshot](./screenshot.png)
+Start a new Claude session and run `/mcp` to check that Froopyland is connected.
+
+## Development
+
+```bash
+task test      # uv run pytest
+task lint      # uv run ruff check
+task format    # uv run ruff format
+task inspect   # open the server in the MCP Inspector
+```
+
+The color math in `src/froopyland/colors.py` is a port of the original Go version. `tests/data/go_golden.json` holds that version's output, so the tests prove the port gives the same colors.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+The color data comes from [dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) by Matt DesLauriers, MIT licensed; see [`src/froopyland/data/LICENSE-colors.md`](src/froopyland/data/LICENSE-colors.md).
 
 ## Acknowledgements
 
-- [Rick and Morty](https://rickandmorty.fandom.com/wiki/Froopyland) for the inspiration behind the name.
-- [Bubble Tea](https://github.com/charmbracelet/bubbletea) for the TUI framework used in this project.
+- Sanzo Wada (1883–1967), for *A Dictionary of Color Combinations* (*Haishoku Sōkan*).
+- [colorcombinations.org](https://colorcombinations.org/) and Matt DesLauriers' dataset, for making the combinations easy to use.
+- [Rick and Morty](https://rickandmorty.fandom.com/wiki/Froopyland), for the inspiration behind the name.
