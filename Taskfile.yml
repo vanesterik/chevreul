@@ -3,32 +3,27 @@
 version: '3'
 
 tasks:
-  build:
-    desc: Build project
-    cmds:
-      - go build ./...
-
   format:
     desc: Format code
     cmds:
-      - go fmt ./...
+      - uv run ruff format
 
   lint:
     desc: Run lint
     cmds:
-      - golangci-lint run
+      - uv run ruff check
 
   run:
-    desc: Run project
+    desc: Run the MCP server over stdio
     cmds:
-      - go run ./main.go
+      - uv run froopyland
+
+  inspect:
+    desc: Open the server in the MCP Inspector
+    cmds:
+      - npx @modelcontextprotocol/inspector uv run froopyland
 
   test:
     desc: Run tests
     cmds:
-      - go test ./... {{.CLI_ARGS}}
-
-  test:watch:
-    desc: Watch Go files and rerun tests
-    cmds:
-      - find . -name '*.go' | entr -c task test -- -v
+      - uv run pytest {{.CLI_ARGS}}
