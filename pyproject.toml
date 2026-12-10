@@ -1,0 +1,38 @@
+[project]
+name = "froopyland"
+version = "0.1.0"
+description = "MCP server for picking colors from Sanzo Wada's 348 historical color combinations, with hue, chroma and lightness ranges."
+authors = [
+    { name = "Koen van Esterik", email = "koen@vanesterik.dev" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "coloraide>=8.17.1",
+    "mcp>=2.3.0,<3",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+froopyland = "froopyland.server:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "ANN"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

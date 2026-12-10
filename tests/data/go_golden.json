@@ -1,0 +1,1218 @@
+[
+ {
+  "fn": "chroma",
+  "hex": "#FF0000",
+  "degrees": 5,
+  "out": [
+   "#7f7f7f",
+   "#887d7a",
+   "#917a74",
+   "#99786f",
+   "#a0756a",
+   "#a77264",
+   "#ae6f5f",
+   "#b56c5a",
+   "#bb6955",
+   "#c1654f",
+   "#c7624a",
+   "#cc5e45",
+   "#d2593f",
+   "#d7553a",
+   "#dd5034",
+   "#e24a2e",
+   "#e74428",
+   "#ec3d22",
+   "#f1341b",
+   "#f62a14",
+   "#fb1b0a"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#FF0000",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#ffe5e5",
+   "#ffcccc",
+   "#ffb3b3",
+   "#ff9999",
+   "#ff8080",
+   "#ff6666",
+   "#ff4d4d",
+   "#ff3333",
+   "#ff1a1a",
+   "#ff0000",
+   "#e60000",
+   "#cc0000",
+   "#b30000",
+   "#990000",
+   "#800000",
+   "#660000",
+   "#4d0000",
+   "#330000",
+   "#1a0000",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#FF0000",
+  "degrees": 20,
+  "out": [
+   "#7f7f7f",
+   "#a0756a",
+   "#bb6955",
+   "#d2593f",
+   "#e74428",
+   "#fb1b0a"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#FF0000",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#ff9999",
+   "#ff3333",
+   "#cc0000",
+   "#660000",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#FF0000",
+  "degrees": 33,
+  "out": [
+   "#7f7f7f",
+   "#b26d5c",
+   "#d85438",
+   "#fa1f0c"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#FF0000",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#ff5757",
+   "#ad0000",
+   "#050000"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#FF0000",
+  "degrees": 30,
+  "out": [
+   "#ff0000",
+   "#ff8000",
+   "#ffff00",
+   "#80ff00",
+   "#00ff00",
+   "#00ff80",
+   "#00ffff",
+   "#007fff",
+   "#0000ff",
+   "#7f00ff",
+   "#ff00ff",
+   "#ff0080"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#FF0000",
+  "degrees": 60,
+  "out": [
+   "#ff0000",
+   "#ffff00",
+   "#00ff00",
+   "#00ffff",
+   "#0000ff",
+   "#ff00ff"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#FF0000",
+  "degrees": 137,
+  "out": [
+   "#ff0000",
+   "#00ff48"
+  ]
+ },
+ {
+  "fn": "dark",
+  "hex": "#FF0000",
+  "degrees": 0,
+  "out": null,
+  "dark": false
+ },
+ {
+  "fn": "chroma",
+  "hex": "#c0ffee",
+  "degrees": 5,
+  "out": [
+   "#f2f2f2",
+   "#e8f5f1",
+   "#def8f0",
+   "#d3fbef",
+   "#c7fdef",
+   "#bbffee",
+   "#aeffed",
+   "#a1ffec",
+   "#91ffeb",
+   "#80ffea",
+   "#6cffe9",
+   "#52ffe8",
+   "#29ffe8",
+   "#00ffe7",
+   "#00ffe6",
+   "#00ffe5",
+   "#00ffe4",
+   "#00ffe3",
+   "#00ffe2",
+   "#00ffe2",
+   "#00ffe1"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#c0ffee",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#e5fff8",
+   "#ccfff1",
+   "#b3ffea",
+   "#99ffe3",
+   "#80ffdd",
+   "#66ffd6",
+   "#4dffcf",
+   "#33ffc8",
+   "#1affc1",
+   "#00ffba",
+   "#00e6a8",
+   "#00cc95",
+   "#00b382",
+   "#009970",
+   "#00805d",
+   "#00664a",
+   "#004d38",
+   "#003325",
+   "#001a13",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#c0ffee",
+  "degrees": 20,
+  "out": [
+   "#f2f2f2",
+   "#c7fdef",
+   "#91ffeb",
+   "#29ffe8",
+   "#00ffe4",
+   "#00ffe1"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#c0ffee",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#99ffe3",
+   "#33ffc8",
+   "#00cc95",
+   "#00664a",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#c0ffee",
+  "degrees": 33,
+  "out": [
+   "#f2f2f2",
+   "#a6ffec",
+   "#00ffe6",
+   "#00ffe1"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#c0ffee",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#57ffd2",
+   "#00ad7f",
+   "#000504"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#c0ffee",
+  "degrees": 30,
+  "out": [
+   "#c0ffee",
+   "#c0f1ff",
+   "#c0d1ff",
+   "#cfc0ff",
+   "#eec0ff",
+   "#ffc0f0",
+   "#ffc0d1",
+   "#ffcfc0",
+   "#ffeec0",
+   "#f0ffc0",
+   "#d1ffc0",
+   "#c0ffcf"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#c0ffee",
+  "degrees": 60,
+  "out": [
+   "#c0ffee",
+   "#c0d1ff",
+   "#eec0ff",
+   "#ffc0d1",
+   "#ffeec0",
+   "#d1ffc0"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#c0ffee",
+  "degrees": 137,
+  "out": [
+   "#c0ffee",
+   "#ffc0fe"
+  ]
+ },
+ {
+  "fn": "dark",
+  "hex": "#c0ffee",
+  "degrees": 0,
+  "out": null,
+  "dark": false
+ },
+ {
+  "fn": "chroma",
+  "hex": "#f9c1ce",
+  "degrees": 5,
+  "out": [
+   "#d0d0cf",
+   "#dacccf",
+   "#e3c9cf",
+   "#ecc6ce",
+   "#f6c2ce",
+   "#febfce",
+   "#ffbbcd",
+   "#ffb7cd",
+   "#ffb3cd",
+   "#ffaecd",
+   "#ffa9cc",
+   "#ffa4cc",
+   "#ff9fcc",
+   "#ff99cb",
+   "#ff93cb",
+   "#ff8dcb",
+   "#ff86cb",
+   "#ff7eca",
+   "#ff75ca",
+   "#ff6cca",
+   "#ff61ca"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#f9c1ce",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#fde8ed",
+   "#fbd1da",
+   "#f8b9c8",
+   "#f6a2b6",
+   "#f48ba3",
+   "#f27391",
+   "#ef5c7e",
+   "#ed456c",
+   "#eb2e5a",
+   "#e91647",
+   "#d11440",
+   "#ba1239",
+   "#a31032",
+   "#8c0d2b",
+   "#740b24",
+   "#5d091c",
+   "#460715",
+   "#2f040e",
+   "#170207",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#f9c1ce",
+  "degrees": 20,
+  "out": [
+   "#d0d0cf",
+   "#f6c2ce",
+   "#ffb3cd",
+   "#ff9fcc",
+   "#ff86cb",
+   "#ff61ca"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#f9c1ce",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#f6a2b6",
+   "#ed456c",
+   "#ba1239",
+   "#5d091c",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#f9c1ce",
+  "degrees": 33,
+  "out": [
+   "#d0d0cf",
+   "#ffb9cd",
+   "#ff98cb",
+   "#ff63ca"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#f9c1ce",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#f06686",
+   "#9e0f30",
+   "#050001"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#f9c1ce",
+  "degrees": 30,
+  "out": [
+   "#f9c1ce",
+   "#f9d0c1",
+   "#f9ecc1",
+   "#eaf9c1",
+   "#cef9c1",
+   "#c1f9d0",
+   "#c1f9ec",
+   "#c1eaf9",
+   "#c1cef9",
+   "#d0c1f9",
+   "#ecc1f9",
+   "#f9c1ea"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#f9c1ce",
+  "degrees": 60,
+  "out": [
+   "#f9c1ce",
+   "#f9ecc1",
+   "#cef9c1",
+   "#c1f9ec",
+   "#c1cef9",
+   "#ecc1f9"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#f9c1ce",
+  "degrees": 137,
+  "out": [
+   "#f9c1ce",
+   "#c1f9c4"
+  ]
+ },
+ {
+  "fn": "dark",
+  "hex": "#f9c1ce",
+  "degrees": 0,
+  "out": null,
+  "dark": false
+ },
+ {
+  "fn": "chroma",
+  "hex": "#3a86ff",
+  "degrees": 5,
+  "out": [
+   "#898989",
+   "#888992",
+   "#86899a",
+   "#8388a2",
+   "#8188ab",
+   "#7e88b3",
+   "#7a87bc",
+   "#7687c4",
+   "#7187cd",
+   "#6b87d5",
+   "#6586de",
+   "#5d86e6",
+   "#5386ef",
+   "#4786f8",
+   "#3786ff",
+   "#1c86ff",
+   "#0086ff",
+   "#0086ff",
+   "#0086ff",
+   "#0086ff",
+   "#0086ff"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#3a86ff",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#e5efff",
+   "#cce0ff",
+   "#b3d0ff",
+   "#99c0ff",
+   "#80b1ff",
+   "#66a1ff",
+   "#4d91ff",
+   "#3382ff",
+   "#1a72ff",
+   "#0062ff",
+   "#0059e6",
+   "#004fcc",
+   "#0045b3",
+   "#003b99",
+   "#003180",
+   "#002766",
+   "#001e4d",
+   "#001433",
+   "#000a1a",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#3a86ff",
+  "degrees": 20,
+  "out": [
+   "#898989",
+   "#8188ab",
+   "#7187cd",
+   "#5386ef",
+   "#0086ff",
+   "#0086ff"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#3a86ff",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#99c0ff",
+   "#3382ff",
+   "#004fcc",
+   "#002766",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#3a86ff",
+  "degrees": 33,
+  "out": [
+   "#898989",
+   "#7787c1",
+   "#4586f9",
+   "#0086ff"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#3a86ff",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#5798ff",
+   "#0043ad",
+   "#000205"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#3a86ff",
+  "degrees": 30,
+  "out": [
+   "#3a86ff",
+   "#513aff",
+   "#b33aff",
+   "#ff3ae8",
+   "#ff3a86",
+   "#ff513a",
+   "#ffb33a",
+   "#e8ff3a",
+   "#86ff3a",
+   "#3aff51",
+   "#3affb3",
+   "#3ae8ff"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#3a86ff",
+  "degrees": 60,
+  "out": [
+   "#3a86ff",
+   "#b33aff",
+   "#ff3a86",
+   "#ffb33a",
+   "#86ff3a",
+   "#3affb3"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#3a86ff",
+  "degrees": 137,
+  "out": [
+   "#3a86ff",
+   "#ff3a4e"
+  ]
+ },
+ {
+  "fn": "dark",
+  "hex": "#3a86ff",
+  "degrees": 0,
+  "out": null,
+  "dark": false
+ },
+ {
+  "fn": "chroma",
+  "hex": "#1b1f3b",
+  "degrees": 5,
+  "out": [
+   "#212121",
+   "#212127",
+   "#1f202e",
+   "#1e1f34",
+   "#1b1f3b",
+   "#171f41",
+   "#121e48",
+   "#081e4f",
+   "#001d56",
+   "#001d5c",
+   "#001d63",
+   "#001d6a",
+   "#001d71",
+   "#001d79",
+   "#001d80",
+   "#001d87",
+   "#001e8e",
+   "#001e96",
+   "#001e9d",
+   "#001fa5",
+   "#0020ac"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#1b1f3b",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#eeeff7",
+   "#dcdeef",
+   "#cbcee7",
+   "#b9bedf",
+   "#a8add7",
+   "#969dcf",
+   "#858dc7",
+   "#737dbf",
+   "#626cb7",
+   "#505caf",
+   "#48539d",
+   "#404a8c",
+   "#38407a",
+   "#303769",
+   "#282e57",
+   "#202546",
+   "#181c34",
+   "#101223",
+   "#080911",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#1b1f3b",
+  "degrees": 20,
+  "out": [
+   "#212121",
+   "#1b1f3b",
+   "#001d56",
+   "#001d71",
+   "#001e8e",
+   "#0020ac"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#1b1f3b",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#b9bedf",
+   "#737dbf",
+   "#404a8c",
+   "#202546",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#1b1f3b",
+  "degrees": 33,
+  "out": [
+   "#212121",
+   "#0c1e4c",
+   "#001d7a",
+   "#0020ab"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#1b1f3b",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#8c93ca",
+   "#363f77",
+   "#020203"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#1b1f3b",
+  "degrees": 30,
+  "out": [
+   "#1b1f3b",
+   "#271b3b",
+   "#371b3b",
+   "#3b1b2f",
+   "#3b1b1f",
+   "#3b271b",
+   "#3b371b",
+   "#2f3b1b",
+   "#1f3b1b",
+   "#1b3b27",
+   "#1b3b37",
+   "#1b2f3b"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#1b1f3b",
+  "degrees": 60,
+  "out": [
+   "#1b1f3b",
+   "#371b3b",
+   "#3b1b1f",
+   "#3b371b",
+   "#1f3b1b",
+   "#1b3b37"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#1b1f3b",
+  "degrees": 137,
+  "out": [
+   "#1b1f3b",
+   "#3b201b"
+  ]
+ },
+ {
+  "fn": "dark",
+  "hex": "#1b1f3b",
+  "degrees": 0,
+  "out": null,
+  "dark": true
+ },
+ {
+  "fn": "chroma",
+  "hex": "#808080",
+  "degrees": 5,
+  "out": [
+   "#808080",
+   "#897d80",
+   "#917a80",
+   "#997780",
+   "#a17481",
+   "#a97081",
+   "#b06c81",
+   "#b86881",
+   "#bf6381",
+   "#c65e82",
+   "#cc5982",
+   "#d35282",
+   "#da4b82",
+   "#e04382",
+   "#e73983",
+   "#ed2d83",
+   "#f41a83",
+   "#fa0083",
+   "#ff0084",
+   "#ff0084",
+   "#ff0084"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#808080",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#f2f2f2",
+   "#e6e6e6",
+   "#d9d9d9",
+   "#cccccc",
+   "#bfbfbf",
+   "#b3b3b3",
+   "#a6a6a6",
+   "#999999",
+   "#8c8c8c",
+   "#808080",
+   "#737373",
+   "#666666",
+   "#595959",
+   "#4d4d4d",
+   "#404040",
+   "#333333",
+   "#262626",
+   "#1a1a1a",
+   "#0d0d0d",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#808080",
+  "degrees": 20,
+  "out": [
+   "#808080",
+   "#a17481",
+   "#bf6381",
+   "#da4b82",
+   "#f41a83",
+   "#ff0084"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#808080",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#cccccc",
+   "#999999",
+   "#666666",
+   "#333333",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#808080",
+  "degrees": 33,
+  "out": [
+   "#808080",
+   "#b56a81",
+   "#e24183",
+   "#ff0084"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#808080",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#ababab",
+   "#575757",
+   "#030303"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#808080",
+  "degrees": 30,
+  "out": [
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#808080",
+  "degrees": 60,
+  "out": [
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080",
+   "#808080"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#808080",
+  "degrees": 137,
+  "out": [
+   "#808080",
+   "#808080"
+  ]
+ },
+ {
+  "fn": "dark",
+  "hex": "#808080",
+  "degrees": 0,
+  "out": null,
+  "dark": false
+ },
+ {
+  "fn": "chroma",
+  "hex": "#000000",
+  "degrees": 5,
+  "out": [
+   "#000000",
+   "#0d0000",
+   "#160000",
+   "#1c0001",
+   "#220001",
+   "#260001",
+   "#2b0001",
+   "#2e0002",
+   "#320002",
+   "#360002",
+   "#390002",
+   "#3d0003",
+   "#410003",
+   "#450003",
+   "#490004",
+   "#4d0004",
+   "#510005",
+   "#550005",
+   "#590006",
+   "#5d0006",
+   "#610007"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#000000",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#f2f2f2",
+   "#e6e6e6",
+   "#d9d9d9",
+   "#cccccc",
+   "#bfbfbf",
+   "#b3b3b3",
+   "#a6a6a6",
+   "#999999",
+   "#8c8c8c",
+   "#808080",
+   "#737373",
+   "#666666",
+   "#595959",
+   "#4d4d4d",
+   "#404040",
+   "#333333",
+   "#262626",
+   "#1a1a1a",
+   "#0d0d0d",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#000000",
+  "degrees": 20,
+  "out": [
+   "#000000",
+   "#220001",
+   "#320002",
+   "#410003",
+   "#510005",
+   "#610007"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#000000",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#cccccc",
+   "#999999",
+   "#666666",
+   "#333333",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#000000",
+  "degrees": 33,
+  "out": [
+   "#000000",
+   "#2d0001",
+   "#460003",
+   "#600007"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#000000",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#ababab",
+   "#575757",
+   "#030303"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#000000",
+  "degrees": 30,
+  "out": [
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#000000",
+  "degrees": 60,
+  "out": [
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#000000",
+  "degrees": 137,
+  "out": [
+   "#000000",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "dark",
+  "hex": "#000000",
+  "degrees": 0,
+  "out": null,
+  "dark": true
+ },
+ {
+  "fn": "chroma",
+  "hex": "#ffffff",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#fffcff",
+   "#fff9ff",
+   "#fff5ff",
+   "#fff2ff",
+   "#ffeeff",
+   "#ffeaff",
+   "#ffe6ff",
+   "#ffe2ff",
+   "#ffdeff",
+   "#ffd9ff",
+   "#ffd4ff",
+   "#ffcfff",
+   "#ffcaff",
+   "#ffc5ff",
+   "#ffbfff",
+   "#ffb9ff",
+   "#ffb2ff",
+   "#ffabff",
+   "#ffa4ff",
+   "#ff9bff"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#ffffff",
+  "degrees": 5,
+  "out": [
+   "#ffffff",
+   "#f2f2f2",
+   "#e6e6e6",
+   "#d9d9d9",
+   "#cccccc",
+   "#bfbfbf",
+   "#b3b3b3",
+   "#a6a6a6",
+   "#999999",
+   "#8c8c8c",
+   "#808080",
+   "#737373",
+   "#666666",
+   "#595959",
+   "#4d4d4d",
+   "#404040",
+   "#333333",
+   "#262626",
+   "#1a1a1a",
+   "#0d0d0d",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#ffffff",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#fff2ff",
+   "#ffe2ff",
+   "#ffcfff",
+   "#ffb9ff",
+   "#ff9bff"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#ffffff",
+  "degrees": 20,
+  "out": [
+   "#ffffff",
+   "#cccccc",
+   "#999999",
+   "#666666",
+   "#333333",
+   "#000000"
+  ]
+ },
+ {
+  "fn": "chroma",
+  "hex": "#ffffff",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#ffe8ff",
+   "#ffc9ff",
+   "#ff9dff"
+  ]
+ },
+ {
+  "fn": "lightness",
+  "hex": "#ffffff",
+  "degrees": 33,
+  "out": [
+   "#ffffff",
+   "#ababab",
+   "#575757",
+   "#030303"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#ffffff",
+  "degrees": 30,
+  "out": [
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#ffffff",
+  "degrees": 60,
+  "out": [
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff",
+   "#ffffff"
+  ]
+ },
+ {
+  "fn": "hue",
+  "hex": "#ffffff",
+  "degrees": 137,
+  "out": [
+   "#ffffff",
+   "#ffffff"
+  ]
+ },
+ {
+  "fn": "dark",
+  "hex": "#ffffff",
+  "degrees": 0,
+  "out": null,
+  "dark": false
+ }
+]
