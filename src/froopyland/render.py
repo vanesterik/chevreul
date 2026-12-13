@@ -3,23 +3,31 @@
 The page behaves like a plate from Wada's dictionary: the colors stand side by
 side as tall blocks, each labelled in ink that reads on it. For every mode asked
 for, each color also gets that range as a strip of chips, one section per mode,
-always lightness, then chroma, then hue; clicking a chip copies its hex. No
+always lightness, then chroma, then hue; clicking a chip copies its hex. With
+two colors or more, an accessibility section between the plate and the ranges
+grades the WCAG contrast of every pair. No
 external assets except a Google Fonts stylesheet, and every value from data is
 escaped.
 """
 
+import math
 from dataclasses import dataclass
 from functools import cache
 from html import escape
 from importlib.resources import files
+from itertools import combinations
 from string import Template
 
 from froopyland.colors import (
     ColorMode,
+    ContrastGrade,
+    contrast_ratio,
     get_range,
+    grade_contrast,
     is_dark_color,
     normalize_hex,
     parse_hex,
+    relative_luminance,
     to_rgb255,
 )
 
@@ -27,6 +35,15 @@ _INK_ON_DARK = "#ffffff"
 _INK_ON_LIGHT = "#111111"
 # Ranges always appear in this order, whatever order they were asked for in.
 _RANGE_ORDER = (ColorMode.LIGHTNESS, ColorMode.CHROMA, ColorMode.HUE)
+
+# How the summary line describes the pairs of each grade: singular and plural
+# verb, then what the grade allows.
+_GRADE_SUMMARY = {
+    ContrastGrade.AAA: ("clears", "clear", "AAA for small text (7:1)"),
+    ContrastGrade.AA: ("clears", "clear", "AA for body text (4.5:1)"),
+    ContrastGrade.AA_LARGE: ("works", "work", "for large or bold text only (3:1)"),
+    ContrastGrade.FAIL: ("is", "are", "decorative only, below 3:1"),
+}
 
 
 @dataclass(frozen=True)
@@ -85,6 +102,72 @@ def _range_strip(swatch: Swatch, mode: ColorMode, degrees: float) -> str:
     )
 
 
+@dataclass(frozen=True)
+class _Pair:
+    first: Swatch
+    second: Swatch
+    ratio: float
+    grade: ContrastGrade
+
+
+def _label(swatch: Swatch) -> str:
+    return escape(swatch.name) if swatch.name else normalize_hex(swatch.hex)
+
+
+def _ratio_text(ratio: float) -> str:
+    """Two decimals, cut rather than rounded, so 4.478 never reads as 4.48."""
+    return f"{math.floor(ratio * 100) / 100:.2f}:1"
+
+
+def _grade_badge(grade: ContrastGrade) -> str:
+    css = grade.name.lower().replace("_", "-")
+    return f'<span class="grade g-{css}">{grade.value}</span>'
+
+
+def _pair_row(pair: _Pair) -> str:
+    first, second = normalize_hex(pair.first.hex), normalize_hex(pair.second.hex)
+    return (
+        '<li class="pair"><span class="duo">'
+        f'<i style="background:{first}"></i><i style="background:{second}"></i>'
+        f'</span><span class="names">{_label(pair.first)}<span>·</span>'
+        f'{_label(pair.second)}</span><span class="ratio">'
+        f"{_ratio_text(pair.ratio)}</span>{_grade_badge(pair.grade)}</li>"
+    )
+
+
+def _summary(pairs: list[_Pair]) -> str:
+    parts = []
+    for grade, (one, many, allows) in _GRADE_SUMMARY.items():
+        count = sum(pair.grade is grade for pair in pairs)
+        if count:
+            parts.append(f"{count} {one if count == 1 else many} {allows}")
+    noun = "pair" if len(pairs) == 1 else "pairs"
+    return f"Of the {len(pairs)} {noun} here: " + "; ".join(parts) + "."
+
+
+def _access_section(swatches: list[Swatch]) -> str:
+    """WCAG contrast of every pair of colors, with the strongest pair up top."""
+    pairs = [
+        _Pair(first, second, ratio, grade_contrast(ratio))
+        for first, second in combinations(swatches, 2)
+        for ratio in [contrast_ratio(first.hex, second.hex)]
+    ]
+    best = max(pairs, key=lambda pair: pair.ratio)
+    dark, light = sorted(
+        (best.first, best.second), key=lambda swatch: relative_luminance(swatch.hex)
+    )
+    return (
+        '<section class="band access"><h2>Accessibility</h2>'
+        "<p>WCAG contrast ratios between every color pair. Use the strongest "
+        "pairs for text; the weakest make good decorative backgrounds.</p>"
+        f'<p class="best">Strongest pair: <strong>{_label(dark)}</strong> on '
+        f"<strong>{_label(light)}</strong>, {_ratio_text(best.ratio)} "
+        f"({best.grade.value})</p>"
+        f'<ul class="pairs">{"".join(_pair_row(pair) for pair in pairs)}</ul>'
+        f'<p class="summary">{_summary(pairs)}</p></section>'
+    )
+
+
 def _default_degrees(mode: ColorMode) -> float:
     return 30.0 if mode is ColorMode.HUE else 10.0
 
@@ -117,6 +200,7 @@ def render_palette(
         raise ValueError("at least one color is needed")
 
     blocks = "".join(_plate_block(swatch) for swatch in swatches)
+    access = _access_section(swatches) if len(swatches) > 1 else ""
     ranges = "".join(
         _range_section(swatches, mode, degrees or _default_degrees(mode))
         for mode in _RANGE_ORDER
@@ -132,12 +216,18 @@ def render_palette(
         search=(
             f"A color palette plate showing {len(swatches)} colors side by side: "
             f"{names}. Each block shows the color name, hex and RGB values, and "
-            "clicking a block or chip copies its hex code. Similar to a swatch "
-            "card or a page from a color dictionary."
+            "clicking a block or chip copies its hex code. "
+            + (
+                "A table grades the contrast of every pair against WCAG. "
+                if access
+                else ""
+            )
+            + "Similar to a swatch card or a page from a color dictionary."
         ),
         note=note_html,
         count=len(swatches),
         blocks=blocks,
+        access=access,
         ranges=ranges,
         credit=(
             " Named colors are from Sanzo Wada's"
