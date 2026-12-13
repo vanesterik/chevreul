@@ -111,7 +111,16 @@ def test_each_mode_gets_its_own_default_step():
         SWATCHES[:1], title="Defaults", modes=[ColorMode.HUE, ColorMode.LIGHTNESS]
     )
     assert "hue, 30° steps · 12 colors" in page
-    assert "lightness, 10° steps · 11 colors" in page
+    assert "lightness, 10% steps · 11 colors" in page
+
+
+def test_chroma_and_lightness_steps_are_percentages():
+    page = render_palette(
+        SWATCHES[:1], title="Units", modes=[ColorMode.CHROMA, ColorMode.LIGHTNESS]
+    )
+    assert "chroma, 10% steps" in page
+    assert "lightness, 10% steps" in page
+    assert "°" not in page
 
 
 def test_a_repeated_mode_is_shown_once():

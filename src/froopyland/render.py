@@ -84,6 +84,11 @@ def _plate_block(swatch: Swatch) -> str:
     )
 
 
+def _step_unit(mode: ColorMode) -> str:
+    """Hue steps are degrees around the wheel; chroma and lightness percent."""
+    return "°" if mode is ColorMode.HUE else "%"
+
+
 def _range_strip(swatch: Swatch, mode: ColorMode, degrees: float) -> str:
     hex_value = normalize_hex(swatch.hex)
     steps = get_range(hex_value, mode, degrees)
@@ -97,7 +102,8 @@ def _range_strip(swatch: Swatch, mode: ColorMode, degrees: float) -> str:
     label = escape(swatch.name) if swatch.name else hex_value
     return (
         f'<section class="range"><h3><i style="background:{hex_value}"></i>'
-        f"{label} <span>{mode.value}, {degrees:g}° steps · {len(steps)} colors"
+        f"{label} <span>{mode.value}, {degrees:g}{_step_unit(mode)} steps · "
+        f"{len(steps)} colors"
         f'</span></h3><div class="chips">{chips}</div></section>'
     )
 
