@@ -168,6 +168,13 @@ def test_accessibility_sits_between_the_plate_and_the_ranges():
     assert plate < access < ranges
 
 
+def test_accessibility_sits_three_times_as_far_below_the_plate():
+    # Other sections sit two bands apart (margin plus padding); this gap is
+    # tripled to six: five bands of margin plus the section's own padding.
+    page = render_palette(CONTRAST_SWATCHES, title="A11y")
+    assert ".plate+.access{margin-top:calc(var(--band)*5)}" in page
+
+
 def test_every_pair_gets_a_row_with_its_ratio_and_grade():
     section = _access(render_palette(CONTRAST_SWATCHES, title="A11y"))
     assert section.count('<li class="pair">') == 3
