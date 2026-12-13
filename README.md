@@ -22,7 +22,7 @@ The name **Froopyland** is an episode in the TV show *Rick and Morty*. In the ep
 | `random_combination` | A random combination, optionally of 2, 3 or 4 colors |
 | `list_combinations` | Browse the combinations page by page |
 | `color_range` | Hue (alternatives), chroma (saturation) or lightness (shades and highlights) steps from any color |
-| `render_palette` | A self-contained HTML palette page for a combination or a list of colors, optionally with a range under each color |
+| `render_palette` | A self-contained HTML palette page for a combination or a list of colors, optionally with hue, chroma and lightness ranges under each color |
 
 Ask Claude something like *"Find a Wada palette around #3a86ff and show me lightness shades for each color"*. Claude finds the combinations, renders the page and publishes it as an artifact. Clicking any color on the page copies its hex code.
 

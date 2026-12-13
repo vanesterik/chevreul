@@ -1,10 +1,10 @@
 """Render a palette as one self-contained HTML page, ready to publish as an artifact.
 
 The page behaves like a plate from Wada's dictionary: the colors stand side by
-side as tall blocks, each labelled in ink that reads on it. With a mode, every
-color also gets its hue, chroma or lightness range as a strip of chips; clicking
-a chip copies its hex. No external assets except a Google Fonts stylesheet, and
-every value from data is escaped.
+side as tall blocks, each labelled in ink that reads on it. For every mode asked
+for (hue, chroma, lightness), each color also gets that range as a strip of
+chips, one section per mode; clicking a chip copies its hex. No external assets
+except a Google Fonts stylesheet, and every value from data is escaped.
 """
 
 from dataclasses import dataclass
@@ -82,29 +82,41 @@ def _range_strip(swatch: Swatch, mode: ColorMode, degrees: float) -> str:
     )
 
 
+def _default_degrees(mode: ColorMode) -> float:
+    return 30.0 if mode is ColorMode.HUE else 10.0
+
+
+def _range_section(swatches: list[Swatch], mode: ColorMode, degrees: float) -> str:
+    strips = "".join(_range_strip(swatch, mode, degrees) for swatch in swatches)
+    return (
+        '<section class="band ranges"><h2>'
+        f"{mode.value.capitalize()} range per color</h2>"
+        "<p>The outlined chip is the step closest to the original color.</p>"
+        f"{strips}</section>"
+    )
+
+
 def render_palette(
     swatches: list[Swatch],
     title: str,
     note: str | None = None,
-    mode: ColorMode | None = None,
+    modes: list[ColorMode] | None = None,
     degrees: float | None = None,
 ) -> str:
-    """Return the complete HTML page for `swatches`."""
+    """Return the complete HTML page for `swatches`.
+
+    Each of `modes` adds a range section under the plate, in the order given;
+    a repeated mode is shown once. `degrees` sets the step for every mode;
+    without it hue steps by 30 and chroma and lightness by 10.
+    """
     if not swatches:
         raise ValueError("at least one color is needed")
-    if mode is not None and degrees is None:
-        degrees = {ColorMode.HUE: 30.0}.get(mode, 10.0)
 
     blocks = "".join(_plate_block(swatch) for swatch in swatches)
-    ranges = ""
-    if mode is not None and degrees is not None:
-        strips = "".join(_range_strip(swatch, mode, degrees) for swatch in swatches)
-        ranges = (
-            '<section class="band ranges"><h2>'
-            f"{mode.value.capitalize()} range per color</h2>"
-            "<p>The outlined chip is the step closest to the original color.</p>"
-            f"{strips}</section>"
-        )
+    ranges = "".join(
+        _range_section(swatches, mode, degrees or _default_degrees(mode))
+        for mode in dict.fromkeys(modes or [])
+    )
     safe_title = escape(title)
     note_html = f'<p class="note">{escape(note)}</p>' if note else ""
     names = ", ".join(

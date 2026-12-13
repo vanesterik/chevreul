@@ -54,15 +54,52 @@ def test_one_block_per_color_with_readable_ink():
 
 def test_ranges_render_every_step_and_mark_the_closest():
     page = render_palette(
-        SWATCHES[:1], title="Shades", mode=ColorMode.LIGHTNESS, degrees=20
+        SWATCHES[:1], title="Shades", modes=[ColorMode.LIGHTNESS], degrees=20
     )
     chips = [(cls, hex_value) for cls, hex_value in _parse(page).hexes if "chip" in cls]
     assert [hex_value for _, hex_value in chips] == get_lightness_range("#f9c1ce", 20)
     assert sum("here" in cls for cls, _ in chips) == 1
 
 
-def test_no_ranges_without_mode():
-    assert 'class="chip' not in render_palette(SWATCHES, title="Plain")
+def _range_headings(page):
+    return [
+        line.split("<h2>")[1].split("</h2>")[0]
+        for line in page.split('<section class="band ranges">')[1:]
+    ]
+
+
+def test_one_range_section_per_mode_in_the_order_given():
+    page = render_palette(
+        SWATCHES,
+        title="All three",
+        modes=[ColorMode.LIGHTNESS, ColorMode.HUE, ColorMode.CHROMA],
+    )
+    assert _range_headings(page) == [
+        "Lightness range per color",
+        "Hue range per color",
+        "Chroma range per color",
+    ]
+    assert page.count('class="range"') == 3 * len(SWATCHES)
+
+
+def test_each_mode_gets_its_own_default_step():
+    page = render_palette(
+        SWATCHES[:1], title="Defaults", modes=[ColorMode.HUE, ColorMode.LIGHTNESS]
+    )
+    assert "hue, 30° steps · 12 colors" in page
+    assert "lightness, 10° steps · 11 colors" in page
+
+
+def test_a_repeated_mode_is_shown_once():
+    page = render_palette(
+        SWATCHES[:1], title="Twice", modes=[ColorMode.HUE, ColorMode.HUE]
+    )
+    assert _range_headings(page) == ["Hue range per color"]
+
+
+@pytest.mark.parametrize("modes", [None, []])
+def test_no_ranges_without_modes(modes):
+    assert 'class="chip' not in render_palette(SWATCHES, title="Plain", modes=modes)
 
 
 def test_values_are_escaped():
