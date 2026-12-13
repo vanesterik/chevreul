@@ -82,6 +82,14 @@ def test_one_range_section_per_mode_in_the_order_given():
     assert page.count('class="range"') == 3 * len(SWATCHES)
 
 
+def test_palette_and_first_range_are_spaced_like_two_ranges():
+    # Between two ranges the band padding counts twice, bottom plus top; the
+    # plate has none of its own, so the first range adds the missing band.
+    page = render_palette(SWATCHES, title="Spacing", modes=[ColorMode.HUE])
+    assert ".band{padding-block:var(--band)" in page
+    assert ".plate+.ranges{margin-top:var(--band)}" in page
+
+
 def test_each_mode_gets_its_own_default_step():
     page = render_palette(
         SWATCHES[:1], title="Defaults", modes=[ColorMode.HUE, ColorMode.LIGHTNESS]

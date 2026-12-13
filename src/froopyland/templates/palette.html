@@ -15,13 +15,13 @@
    COLOUR white or near-black ground, ink only; the palette is the only colour
    TYPE Zen Kaku Gothic New for names and title, Inter for values
    LAYOUT title row, plate full width; ranges as wrapped chip grids below */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#e4e4e4,#2c2c2c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#e4e4e4,#2c2c2c);--band:clamp(24px,4vw,48px)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,strong{font-family:"Zen Kaku Gothic New",Inter,system-ui,sans-serif}
-.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.band{padding-block:var(--band);padding-inline:max(5vw,16px)}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-bottom:20px}
 h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .note{margin:0;color:var(--soft);max-width:60ch}
@@ -30,6 +30,7 @@ h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02e
 .block strong{font-size:clamp(18px,2.2vw,26px);line-height:1.15;overflow-wrap:anywhere}
 .block small{display:flex;flex-direction:column;font-size:14px;font-variant-numeric:tabular-nums;opacity:.85}
 .block:focus-visible,.chip:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.plate+.ranges{margin-top:var(--band)}
 .ranges h2{margin:0 0 4px;font-size:24px}
 .ranges>p{margin:0 0 20px;color:var(--soft)}
 .range{padding-block:16px;border-top:1px solid var(--rule)}
