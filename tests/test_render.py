@@ -100,7 +100,7 @@ def test_palette_and_first_range_are_spaced_like_two_ranges():
     # plate has none of its own, so the first range adds the missing band.
     page = render_palette(SWATCHES, title="Spacing", modes=[ColorMode.HUE])
     assert ".band{padding-block:var(--band)" in page
-    assert ".plate+.ranges{margin-top:var(--band)}" in page
+    assert ".plate+.band{margin-top:var(--band)}" in page
     # The last strip's own bottom padding would widen only the gaps between
     # ranges, so it is dropped.
     assert ".range:last-child{padding-bottom:0}" in page
@@ -147,3 +147,69 @@ def test_unnamed_colors_use_their_hex_and_skip_the_wada_credit():
 def test_empty_palette_is_rejected():
     with pytest.raises(ValueError):
         render_palette([], title="Nothing")
+
+
+CONTRAST_SWATCHES = [
+    Swatch(hex="#111314", name="Black"),
+    Swatch(hex="#d6b442"),
+    Swatch(hex="#ffffff", name="White"),
+]
+
+
+def _access(page):
+    return page.split('<section class="band access">')[1].split("</section>")[0]
+
+
+def test_accessibility_sits_between_the_plate_and_the_ranges():
+    page = render_palette(CONTRAST_SWATCHES, title="A11y", modes=[ColorMode.HUE])
+    plate = page.index('<div class="plate">')
+    access = page.index('<section class="band access">')
+    ranges = page.index('<section class="band ranges">')
+    assert plate < access < ranges
+
+
+def test_every_pair_gets_a_row_with_its_ratio_and_grade():
+    section = _access(render_palette(CONTRAST_SWATCHES, title="A11y"))
+    assert section.count('<li class="pair">') == 3
+    rows = section.split('<li class="pair">')[1:]
+    assert "Black" in rows[0] and "#d6b442" in rows[0] and "9.28:1" in rows[0]
+    assert 'class="grade g-aaa">AAA<' in rows[0]
+    assert "18.63:1" in rows[1] and 'class="grade g-aaa">AAA<' in rows[1]
+    assert "2.00:1" in rows[2] and 'class="grade g-fail">Fail<' in rows[2]
+
+
+def test_ratios_are_cut_not_rounded():
+    # #777777 on white is 4.478:1: rounding would show 4.48, and a pair just
+    # under a threshold must never look as if it reached it.
+    page = render_palette([Swatch(hex="#777777"), Swatch(hex="#ffffff")], title="Edge")
+    assert "4.47:1" in _access(page)
+    assert 'g-aa-large">AA Large<' in _access(page)
+
+
+def test_strongest_pair_puts_the_darker_color_on_the_lighter():
+    section = _access(render_palette(CONTRAST_SWATCHES, title="A11y"))
+    assert (
+        '<p class="best">Strongest pair: <strong>Black</strong> on '
+        "<strong>White</strong>, 18.63:1 (AAA)</p>"
+    ) in section
+
+
+def test_summary_counts_each_grade_and_skips_empty_ones():
+    section = _access(render_palette(CONTRAST_SWATCHES, title="A11y"))
+    assert (
+        "Of the 3 pairs here: 2 clear AAA for small text (7:1); "
+        "1 is decorative only, below 3:1."
+    ) in section
+    assert "4.5:1" not in section
+
+
+def test_no_accessibility_section_for_a_single_color():
+    page = render_palette(SWATCHES[:1], title="Alone")
+    assert 'class="band access"' not in page
+
+
+def test_accessibility_names_are_escaped():
+    page = render_palette(
+        [Swatch(hex="#000000", name="<i>x</i>"), Swatch(hex="#ffffff")], title="E"
+    )
+    assert "<i>x</i>" not in _access(page)
