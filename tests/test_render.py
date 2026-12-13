@@ -88,6 +88,9 @@ def test_palette_and_first_range_are_spaced_like_two_ranges():
     page = render_palette(SWATCHES, title="Spacing", modes=[ColorMode.HUE])
     assert ".band{padding-block:var(--band)" in page
     assert ".plate+.ranges{margin-top:var(--band)}" in page
+    # The last strip's own bottom padding would widen only the gaps between
+    # ranges, so it is dropped.
+    assert ".range:last-child{padding-bottom:0}" in page
 
 
 def test_each_mode_gets_its_own_default_step():
