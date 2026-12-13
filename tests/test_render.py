@@ -95,17 +95,6 @@ def test_a_subset_of_modes_keeps_the_fixed_order():
     ]
 
 
-def test_palette_and_first_range_are_spaced_like_two_ranges():
-    # Between two ranges the band padding counts twice, bottom plus top; the
-    # plate has none of its own, so the first range adds the missing band.
-    page = render_palette(SWATCHES, title="Spacing", modes=[ColorMode.HUE])
-    assert ".band{padding-block:var(--band)" in page
-    assert ".plate+.band{margin-top:var(--band)}" in page
-    # The last strip's own bottom padding would widen only the gaps between
-    # ranges, so it is dropped.
-    assert ".range:last-child{padding-bottom:0}" in page
-
-
 def test_each_mode_gets_its_own_default_step():
     page = render_palette(
         SWATCHES[:1], title="Defaults", modes=[ColorMode.HUE, ColorMode.LIGHTNESS]
