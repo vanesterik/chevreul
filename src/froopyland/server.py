@@ -178,16 +178,21 @@ def render_palette(
             "that are in Wada's dictionary get their name.",
         ),
     ] = None,
-    mode: Annotated[
-        ColorMode | None,
-        Field(description="Also show this range under every color."),
+    modes: Annotated[
+        list[ColorMode] | None,
+        Field(
+            max_length=3,
+            description="Also show these ranges under every color, one section "
+            "per mode in the order given.",
+        ),
     ] = None,
     degrees: Annotated[
         float | None,
         Field(
             gt=0,
             le=360,
-            description="Range step; defaults to 30 for hue, 10 otherwise.",
+            description="Range step for every mode; defaults to 30 for hue, "
+            "10 otherwise.",
         ),
     ] = None,
     title: Annotated[str | None, Field(max_length=80)] = None,
@@ -229,7 +234,7 @@ def render_palette(
             swatches,
             title=title or default_title,
             note=note,
-            mode=mode,
+            modes=modes,
             degrees=degrees,
         )
     )

@@ -103,7 +103,7 @@ async def test_color_range_reports_bad_degrees(client):
 
 async def test_render_palette_returns_html_only_as_text(client):
     result = await client.call_tool(
-        "render_palette", {"combination": 176, "mode": "lightness"}
+        "render_palette", {"combination": 176, "modes": ["lightness"]}
     )
     assert not result.is_error
     assert result.structured_content is None
@@ -111,6 +111,18 @@ async def test_render_palette_returns_html_only_as_text(client):
     assert page.startswith("<!DOCTYPE html>")
     assert "<title>Wada combination 176</title>" in page
     assert "Hermosa Pink" in page
+
+
+async def test_render_palette_shows_every_mode_asked_for(client):
+    result = await client.call_tool(
+        "render_palette",
+        {"colors": ["#d6b442"], "modes": ["hue", "chroma", "lightness"]},
+    )
+    assert not result.is_error
+    page = _text(result)
+    assert page.count('<section class="band ranges">') == 3
+    for heading in ("Hue", "Chroma", "Lightness"):
+        assert f"{heading} range per color" in page
 
 
 async def test_render_palette_names_wada_colors_in_a_custom_list(client):
