@@ -68,18 +68,31 @@ def _range_headings(page):
     ]
 
 
-def test_one_range_section_per_mode_in_the_order_given():
+@pytest.mark.parametrize(
+    "modes",
+    [
+        [ColorMode.HUE, ColorMode.CHROMA, ColorMode.LIGHTNESS],
+        [ColorMode.CHROMA, ColorMode.HUE, ColorMode.LIGHTNESS],
+    ],
+)
+def test_ranges_always_run_lightness_chroma_hue(modes):
+    page = render_palette(SWATCHES, title="All three", modes=modes)
+    assert _range_headings(page) == [
+        "Lightness range per color",
+        "Chroma range per color",
+        "Hue range per color",
+    ]
+    assert page.count('class="range"') == 3 * len(SWATCHES)
+
+
+def test_a_subset_of_modes_keeps_the_fixed_order():
     page = render_palette(
-        SWATCHES,
-        title="All three",
-        modes=[ColorMode.LIGHTNESS, ColorMode.HUE, ColorMode.CHROMA],
+        SWATCHES[:1], title="Two", modes=[ColorMode.HUE, ColorMode.LIGHTNESS]
     )
     assert _range_headings(page) == [
         "Lightness range per color",
         "Hue range per color",
-        "Chroma range per color",
     ]
-    assert page.count('class="range"') == 3 * len(SWATCHES)
 
 
 def test_palette_and_first_range_are_spaced_like_two_ranges():

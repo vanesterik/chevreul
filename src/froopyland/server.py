@@ -183,7 +183,7 @@ def render_palette(
         Field(
             max_length=3,
             description="Also show these ranges under every color, one section "
-            "per mode in the order given.",
+            "per mode, always in the order lightness, chroma, hue.",
         ),
     ] = None,
     degrees: Annotated[

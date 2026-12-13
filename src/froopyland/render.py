@@ -2,9 +2,10 @@
 
 The page behaves like a plate from Wada's dictionary: the colors stand side by
 side as tall blocks, each labelled in ink that reads on it. For every mode asked
-for (hue, chroma, lightness), each color also gets that range as a strip of
-chips, one section per mode; clicking a chip copies its hex. No external assets
-except a Google Fonts stylesheet, and every value from data is escaped.
+for, each color also gets that range as a strip of chips, one section per mode,
+always lightness, then chroma, then hue; clicking a chip copies its hex. No
+external assets except a Google Fonts stylesheet, and every value from data is
+escaped.
 """
 
 from dataclasses import dataclass
@@ -24,6 +25,8 @@ from froopyland.colors import (
 
 _INK_ON_DARK = "#ffffff"
 _INK_ON_LIGHT = "#111111"
+# Ranges always appear in this order, whatever order they were asked for in.
+_RANGE_ORDER = (ColorMode.LIGHTNESS, ColorMode.CHROMA, ColorMode.HUE)
 
 
 @dataclass(frozen=True)
@@ -105,9 +108,10 @@ def render_palette(
 ) -> str:
     """Return the complete HTML page for `swatches`.
 
-    Each of `modes` adds a range section under the plate, in the order given;
-    a repeated mode is shown once. `degrees` sets the step for every mode;
-    without it hue steps by 30 and chroma and lightness by 10.
+    Each of `modes` adds a range section under the plate, always in the order
+    lightness, chroma, hue; a repeated mode is shown once. `degrees` sets the
+    step for every mode; without it hue steps by 30 and chroma and lightness
+    by 10.
     """
     if not swatches:
         raise ValueError("at least one color is needed")
@@ -115,7 +119,8 @@ def render_palette(
     blocks = "".join(_plate_block(swatch) for swatch in swatches)
     ranges = "".join(
         _range_section(swatches, mode, degrees or _default_degrees(mode))
-        for mode in dict.fromkeys(modes or [])
+        for mode in _RANGE_ORDER
+        if mode in (modes or [])
     )
     safe_title = escape(title)
     note_html = f'<p class="note">{escape(note)}</p>' if note else ""
