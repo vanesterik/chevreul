@@ -29,6 +29,23 @@ class ColorMode(StrEnum):
     LIGHTNESS = "lightness"
 
 
+class ContrastGrade(StrEnum):
+    """The WCAG 2 level a contrast ratio reaches for text."""
+
+    AAA = "AAA"
+    AA = "AA"
+    AA_LARGE = "AA Large"
+    FAIL = "Fail"
+
+
+# Lowest ratio for each grade, strongest first (WCAG 2, success criteria 1.4.3/6).
+_CONTRAST_GRADES = (
+    (7.0, ContrastGrade.AAA),
+    (4.5, ContrastGrade.AA),
+    (3.0, ContrastGrade.AA_LARGE),
+)
+
+
 def parse_hex(value: str) -> Rgb:
     """Parse `#rgb` or `#rrggbb` (the `#` is optional) into channels in [0, 1]."""
     match = _HEX_PATTERN.match(value.strip())
@@ -287,8 +304,28 @@ def get_range(value: str, mode: ColorMode, degrees: float) -> list[str]:
             return get_lightness_range(value, degrees)
 
 
+def relative_luminance(value: str) -> float:
+    """WCAG relative luminance: 0 for black, 1 for white."""
+    red, green, blue = linear_rgb(parse_hex(value))
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
 def is_dark_color(value: str) -> bool:
     """True when white text reads better than black on this color (WCAG)."""
-    red, green, blue = linear_rgb(parse_hex(value))
-    luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
-    return luminance < _DARK_LUMINANCE_THRESHOLD
+    return relative_luminance(value) < _DARK_LUMINANCE_THRESHOLD
+
+
+def contrast_ratio(first: str, second: str) -> float:
+    """WCAG contrast ratio between two colors, from 1 (none) to 21; order-free."""
+    lighter, darker = sorted(
+        (relative_luminance(first), relative_luminance(second)), reverse=True
+    )
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def grade_contrast(ratio: float) -> ContrastGrade:
+    """The WCAG grade `ratio` reaches; a ratio just under a threshold misses it."""
+    for minimum, grade in _CONTRAST_GRADES:
+        if ratio >= minimum:
+            return grade
+    return ContrastGrade.FAIL

@@ -11,10 +11,13 @@ import pytest
 
 from froopyland.colors import (
     ColorMode,
+    ContrastGrade,
+    contrast_ratio,
     get_chroma_range,
     get_hue_range,
     get_lightness_range,
     get_range,
+    grade_contrast,
     is_dark_color,
     normalize_hex,
     to_rgb255,
@@ -85,3 +88,34 @@ def test_hex_helpers_accept_short_and_hashless_forms():
     assert normalize_hex("F0C") == "#ff00cc"
     assert normalize_hex("#C0FFEE") == "#c0ffee"
     assert to_rgb255("#3a86ff") == (58, 134, 255)
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "expected"),
+    [
+        ("#000000", "#ffffff", 21.0),
+        ("#ffffff", "#000000", 21.0),
+        ("#777777", "#777777", 1.0),
+        ("#d6b442", "#111314", 9.29),
+        ("#d6b442", "#ffffff", 2.01),
+    ],
+)
+def test_contrast_ratio_follows_wcag(first, second, expected):
+    assert contrast_ratio(first, second) == pytest.approx(expected, abs=0.005)
+
+
+@pytest.mark.parametrize(
+    ("ratio", "grade"),
+    [
+        (21.0, ContrastGrade.AAA),
+        (7.0, ContrastGrade.AAA),
+        (6.99, ContrastGrade.AA),
+        (4.5, ContrastGrade.AA),
+        (4.499, ContrastGrade.AA_LARGE),
+        (3.0, ContrastGrade.AA_LARGE),
+        (2.99, ContrastGrade.FAIL),
+        (1.0, ContrastGrade.FAIL),
+    ],
+)
+def test_contrast_grade_never_rounds_up(ratio, grade):
+    assert grade_contrast(ratio) is grade
