@@ -5,8 +5,10 @@ chroma and lightness ranges from any color, and render a palette page that a
 Claude session publishes as an artifact (a chat can't show color itself).
 """
 
+import os
 from collections.abc import Callable
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
@@ -28,9 +30,10 @@ color_range: hue rotates for alternatives, chroma changes saturation, lightness
 gives shades and highlights.
 
 The user cannot see colors in the chat. Whenever you show colors, call
-render_palette and publish the HTML it returns as an artifact, then give the
-user the link. Pass output_path to have the page written to a file instead,
-then publish that file."""
+render_palette with an absolute output_dir: inside the user's project when the
+palette belongs to it (say <project>/docs/palettes/<name>), otherwise a scratch
+folder. It writes index.html there. Then publish that index.html as an artifact
+when your client can, and give the user the link and the file's path."""
 
 mcp = MCPServer("froopyland", instructions=INSTRUCTIONS)
 
@@ -60,6 +63,16 @@ class ColorRange(BaseModel):
     mode: ColorMode
     degrees: float
     steps: list[RangeStep]
+
+
+class WrittenPalette(BaseModel):
+    output_dir: str = Field(description="The folder the page was written to.")
+    index_html: str = Field(
+        description="The page's path; empty when there were errors."
+    )
+    errors: list[str] = Field(
+        description="What went wrong; nothing is written when there are any."
+    )
 
 
 class NearestColors(BaseModel):
@@ -160,11 +173,74 @@ def color_range(
     )
 
 
+def _resolve_dir(output_dir: str) -> Path:
+    """`output_dir` as an absolute path. The server runs in its own clone, not
+    in the caller's project, so a relative path would land in the wrong place."""
+    path = Path(output_dir).expanduser()
+    if not path.is_absolute():
+        raise ValueError(
+            f"output_dir must be an absolute path (or start with ~), got {output_dir!r}"
+        )
+    return path
+
+
+def _write_page(out_dir: Path, page: str) -> Path:
+    """Write `page` as out_dir/index.html through a temporary file, so a failure
+    leaves no partial page and an earlier page stays until the new one is whole."""
+    target = out_dir / "index.html"
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=out_dir, prefix=".froopyland-") as tmp:
+            staged = Path(tmp) / "index.html"
+            staged.write_text(page, encoding="utf-8")
+            os.replace(staged, target)
+    except OSError as error:
+        raise ValueError(f"could not write to {out_dir}: {error}") from error
+    return target
+
+
+def _swatches(
+    combination: int | None, colors: list[str] | None
+) -> tuple[list[render.Swatch], str]:
+    """The colors to show and the page's default title."""
+    if (combination is None) == (colors is None):
+        raise ValueError("give either combination or colors, not both or neither")
+
+    dictionary = wada.load()
+    if combination is not None:
+        source = dictionary.combination(combination).colors
+        default_title = f"Wada combination {combination}"
+    else:
+        by_hex = {color.hex: color for color in dictionary.colors}
+        hexes = [normalize_hex(value) for value in colors or []]
+        source = [by_hex.get(value) or value for value in hexes]
+        default_title = "Color palette"
+
+    swatches = [
+        render.Swatch(hex=item.hex, name=item.name, cmyk=item.cmyk)
+        if isinstance(item, wada.WadaColor)
+        else render.Swatch(hex=item)
+        for item in source
+    ]
+    return swatches, default_title
+
+
 @mcp.tool(
-    annotations=ToolAnnotations(read_only_hint=False, open_world_hint=False),
-    structured_output=False,
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=True,
+        idempotent_hint=True,
+        open_world_hint=False,
+    )
 )
 def render_palette(
+    output_dir: Annotated[
+        str,
+        Field(
+            description="Absolute folder (or starting with ~) to write index.html "
+            "into; created if missing. An index.html already there is replaced."
+        ),
+    ],
     combination: Annotated[
         int | None,
         Field(ge=1, le=wada.COMBINATION_COUNT, description="A Wada combination."),
@@ -199,55 +275,25 @@ def render_palette(
     note: Annotated[
         str | None, Field(max_length=300, description="One line under the title.")
     ] = None,
-    output_path: Annotated[
-        str | None,
-        Field(
-            description="Write the page to this .html file instead of returning "
-            "it; parent folders are created."
-        ),
-    ] = None,
-) -> str:
-    """Render a palette as a complete HTML page to publish as an artifact, so the
-    user can see the colors. Give either a combination number or a list of colors.
-    Returns the HTML, or with output_path, a line saying where it was written."""
-    if (combination is None) == (colors is None):
-        raise ToolError("give either combination or colors, not both or neither")
-
-    dictionary = wada.load()
-    if combination is not None:
-        source = _checked(lambda: dictionary.combination(combination)).colors
-        default_title = f"Wada combination {combination}"
-    else:
-        by_hex = {color.hex: color for color in dictionary.colors}
-        hexes = _checked(lambda: [normalize_hex(value) for value in colors or []])
-        source = [by_hex.get(value) or value for value in hexes]
-        default_title = "Color palette"
-
-    swatches = [
-        render.Swatch(hex=item.hex, name=item.name, cmyk=item.cmyk)
-        if isinstance(item, wada.WadaColor)
-        else render.Swatch(hex=item)
-        for item in source
-    ]
-    page = _checked(
-        lambda: render.render_palette(
+) -> WrittenPalette:
+    """Render a palette as a self-contained HTML page and write it to
+    output_dir/index.html, ready to publish as an artifact so the user can see
+    the colors. Give either a combination number or a list of colors. Returns
+    the page's path, or errors and writes nothing."""
+    try:
+        out_dir = _resolve_dir(output_dir)
+        swatches, default_title = _swatches(combination, colors)
+        page = render.render_palette(
             swatches,
             title=title or default_title,
             note=note,
             modes=modes,
             degrees=degrees,
         )
-    )
-    if output_path is None:
-        return page
-
-    path = Path(output_path).expanduser().resolve()
-    if path.suffix.lower() != ".html":
-        raise ToolError("output_path must end in .html")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(page, encoding="utf-8")
-    shown = ", ".join(swatch.hex for swatch in swatches)
-    return f"Wrote {title or default_title} ({shown}) to {path}"
+        target = _write_page(out_dir, page)
+    except ValueError as error:
+        return WrittenPalette(output_dir=output_dir, index_html="", errors=[str(error)])
+    return WrittenPalette(output_dir=str(out_dir), index_html=str(target), errors=[])
 
 
 def main() -> None:

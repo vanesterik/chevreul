@@ -101,61 +101,83 @@ async def test_color_range_reports_bad_degrees(client):
     assert "degrees must be" in _text(result)
 
 
-async def test_render_palette_returns_html_only_as_text(client):
+async def _render(client, output_dir, **arguments):
     result = await client.call_tool(
-        "render_palette", {"combination": 176, "modes": ["lightness"]}
+        "render_palette", {"output_dir": str(output_dir), **arguments}
     )
     assert not result.is_error
-    assert result.structured_content is None
-    page = _text(result)
+    return result.structured_content
+
+
+async def test_render_palette_writes_index_html_into_output_dir(client, tmp_path):
+    out = tmp_path / "docs" / "palette"
+    written = await _render(client, out, combination=176, modes=["lightness"])
+    assert written == {
+        "output_dir": str(out),
+        "index_html": str(out / "index.html"),
+        "errors": [],
+    }
+    page = (out / "index.html").read_text()
     assert page.startswith("<!DOCTYPE html>")
     assert "<title>Wada combination 176</title>" in page
     assert "Hermosa Pink" in page
+    assert [path.name for path in out.iterdir()] == ["index.html"]
 
 
-async def test_render_palette_shows_every_mode_asked_for(client):
-    result = await client.call_tool(
-        "render_palette",
-        {"colors": ["#d6b442"], "modes": ["hue", "chroma", "lightness"]},
+async def test_render_palette_shows_every_mode_asked_for(client, tmp_path):
+    await _render(
+        client, tmp_path, colors=["#d6b442"], modes=["hue", "chroma", "lightness"]
     )
-    assert not result.is_error
-    page = _text(result)
+    page = (tmp_path / "index.html").read_text()
     assert page.count('<section class="band ranges">') == 3
     for heading in ("Hue", "Chroma", "Lightness"):
         assert f"{heading} range per color" in page
 
 
-async def test_render_palette_names_wada_colors_in_a_custom_list(client):
-    result = await client.call_tool(
-        "render_palette", {"colors": ["#F9C1CE", "#123456"], "title": "Mine"}
-    )
-    page = _text(result)
+async def test_render_palette_names_wada_colors_in_a_custom_list(client, tmp_path):
+    await _render(client, tmp_path, colors=["#F9C1CE", "#123456"], title="Mine")
+    page = (tmp_path / "index.html").read_text()
     assert "<strong>Hermosa Pink</strong>" in page
     assert "<strong>#123456</strong>" in page
 
 
-async def test_render_palette_needs_exactly_one_source(client):
-    neither = await client.call_tool("render_palette", {})
-    both = await client.call_tool(
-        "render_palette", {"combination": 1, "colors": ["#000000"]}
-    )
-    assert neither.is_error
-    assert both.is_error
+async def test_render_palette_replaces_an_earlier_page(client, tmp_path):
+    (tmp_path / "index.html").write_text("old")
+    await _render(client, tmp_path, combination=2)
+    assert (tmp_path / "index.html").read_text().startswith("<!DOCTYPE html>")
 
 
-async def test_render_palette_writes_file(client, tmp_path):
-    target = tmp_path / "out" / "palette.html"
-    result = await client.call_tool(
-        "render_palette", {"combination": 2, "output_path": str(target)}
-    )
-    assert not result.is_error
-    assert str(target) in _text(result)
-    assert target.read_text().startswith("<!DOCTYPE html>")
+async def test_render_palette_expands_home(client, tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    written = await _render(client, "~/palettes", combination=2)
+    assert written["index_html"] == str(tmp_path / "palettes" / "index.html")
+    assert (tmp_path / "palettes" / "index.html").exists()
 
 
-async def test_render_palette_refuses_non_html_path(client, tmp_path):
-    result = await client.call_tool(
-        "render_palette",
-        {"combination": 2, "output_path": str(tmp_path / "palette.txt")},
-    )
-    assert result.is_error
+async def test_render_palette_refuses_a_relative_output_dir(
+    client, tmp_path, monkeypatch
+):
+    # The server runs in its own clone, not in the caller's project, so a
+    # relative path would land in the wrong repository.
+    monkeypatch.chdir(tmp_path)
+    written = await _render(client, "docs/palette", combination=2)
+    assert written["index_html"] == ""
+    assert "absolute" in written["errors"][0]
+    assert not (tmp_path / "docs").exists()
+
+
+async def test_render_palette_needs_exactly_one_source(client, tmp_path):
+    neither = await _render(client, tmp_path)
+    both = await _render(client, tmp_path, combination=1, colors=["#000000"])
+    for written in (neither, both):
+        assert written["index_html"] == ""
+        assert "either combination or colors" in written["errors"][0]
+    assert list(tmp_path.iterdir()) == []
+
+
+async def test_render_palette_reports_a_folder_it_cannot_write(client, tmp_path):
+    blocker = tmp_path / "taken"
+    blocker.write_text("a file, not a folder")
+    written = await _render(client, blocker / "palette", combination=2)
+    assert written["index_html"] == ""
+    assert "could not write" in written["errors"][0]

@@ -2,7 +2,7 @@
 
 # Froopyland
 
-**Froopyland** is an MCP server for picking colors. It serves the 348 historical color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (the palettes on [colorcombinations.org](https://colorcombinations.org/)), and from any color it derives a shade, a highlight or an alternative. Since a chat can't show color, Froopyland renders each palette as an HTML page, which Claude publishes as an artifact for you to look at.
+**Froopyland** is an MCP server for picking colors. It serves the 348 historical color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (the palettes on [colorcombinations.org](https://colorcombinations.org/)), and from any color it derives a shade, a highlight or an alternative. Since a chat can't show color, Froopyland writes each palette as an HTML page into the folder you name, usually inside the project it's for, and Claude publishes that page as an artifact for you to look at.
 
 ## Motivation
 
@@ -22,9 +22,17 @@ The name **Froopyland** is an episode in the TV show *Rick and Morty*. In the ep
 | `random_combination` | A random combination, optionally of 2, 3 or 4 colors |
 | `list_combinations` | Browse the combinations page by page |
 | `color_range` | Hue (alternatives), chroma (saturation) or lightness (shades and highlights) steps from any color |
-| `render_palette` | A self-contained HTML palette page for a combination or a list of colors, optionally with hue, chroma and lightness ranges under each color |
+| `render_palette(output_dir, …)` | Writes a self-contained HTML palette page for a combination or a list of colors to `output_dir/index.html`: the colors, the WCAG contrast of every pair, and optionally lightness, chroma and hue ranges under each color |
 
-Ask Claude something like *"Find a Wada palette around #3a86ff and show me lightness shades for each color"*. Claude finds the combinations, renders the page and publishes it as an artifact. Clicking any color on the page copies its hex code.
+## Use
+
+In any Claude session, ask for a palette and say where to put it:
+
+> Find a Wada palette around #3a86ff, show me lightness shades for each color and write it to docs/palettes/brand.
+
+Claude finds the combinations and calls `render_palette` with the folder as an absolute path inside the project you're working in. You get `docs/palettes/brand/index.html`, a page you can commit with the project, and Claude publishes it as an artifact so you can see it right away. Clicking any color on the page copies its hex code.
+
+`output_dir` must be absolute (or start with `~`) and is created if it is missing. The server runs inside its own clone, not in your project, so a relative path would end up in the wrong repository; it is refused instead. An `index.html` already in the folder is replaced, so give each palette a folder of its own. If anything goes wrong, nothing is written and the errors say why.
 
 ## Installation
 
