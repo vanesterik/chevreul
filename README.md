@@ -1,5 +1,3 @@
-![Froopyland](./froopyland.webp)
-
 # Chevreul
 
 **Chevreul** is an MCP server for picking colors. It serves the 348 historical color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (the palettes on [colorcombinations.org](https://colorcombinations.org/)), and from any color it derives a shade, a highlight or an alternative. Since a chat can't show color, Chevreul writes each palette as an HTML page into the folder you name, usually inside the project it's for, and Claude publishes that page as an artifact for you to look at.
