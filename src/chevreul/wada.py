@@ -14,7 +14,7 @@ from importlib.resources import files
 from coloraide import Color
 from pydantic import BaseModel, Field
 
-from froopyland.colors import normalize_hex
+from chevreul.colors import normalize_hex
 
 COMBINATION_COUNT = 348
 
@@ -119,6 +119,6 @@ def _squash(text: str) -> str:
 def load() -> Dictionary:
     """Load the bundled dataset once."""
     raw = json.loads(
-        files("froopyland").joinpath("data/colors.json").read_text(encoding="utf-8")
+        files("chevreul").joinpath("data/colors.json").read_text(encoding="utf-8")
     )
     return Dictionary([WadaColor.model_validate(entry) for entry in raw])

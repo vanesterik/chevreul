@@ -16,12 +16,12 @@ tasks:
   run:
     desc: Run the MCP server over stdio
     cmds:
-      - uv run froopyland
+      - uv run chevreul
 
   inspect:
     desc: Open the server in the MCP Inspector
     cmds:
-      - npx @modelcontextprotocol/inspector uv run froopyland
+      - npx @modelcontextprotocol/inspector uv run chevreul
 
   test:
     desc: Run tests

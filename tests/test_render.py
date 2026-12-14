@@ -2,8 +2,8 @@ from html.parser import HTMLParser
 
 import pytest
 
-from froopyland.colors import ColorMode, get_lightness_range
-from froopyland.render import Swatch, render_palette
+from chevreul.colors import ColorMode, get_lightness_range
+from chevreul.render import Swatch, render_palette
 
 
 class _Collector(HTMLParser):

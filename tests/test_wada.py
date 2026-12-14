@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from froopyland.wada import COMBINATION_COUNT, load
+from chevreul.wada import COMBINATION_COUNT, load
 
 
 @pytest.fixture(scope="module")

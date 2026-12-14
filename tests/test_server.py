@@ -1,7 +1,7 @@
 import pytest
 from mcp import Client
 
-from froopyland.server import mcp
+from chevreul.server import mcp
 
 pytestmark = pytest.mark.anyio
 

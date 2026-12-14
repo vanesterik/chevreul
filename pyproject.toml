@@ -1,5 +1,5 @@
 [project]
-name = "froopyland"
+name = "chevreul"
 version = "0.1.0"
 description = "MCP server for picking colors from Sanzo Wada's 348 historical color combinations, with hue, chroma and lightness ranges."
 authors = [
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-froopyland = "froopyland.server:main"
+chevreul = "chevreul.server:main"
 
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]

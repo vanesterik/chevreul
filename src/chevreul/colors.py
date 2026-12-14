@@ -22,7 +22,7 @@ _HEX_PATTERN = re.compile(r"^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 
 
 class ColorMode(StrEnum):
-    """The three ways Froopyland varies a color."""
+    """The three ways Chevreul varies a color."""
 
     HUE = "hue"
     CHROMA = "chroma"
