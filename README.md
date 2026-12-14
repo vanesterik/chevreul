@@ -1,12 +1,12 @@
 ![Froopyland](./froopyland.webp)
 
-# Froopyland
+# Chevreul
 
-**Froopyland** is an MCP server for picking colors. It serves the 348 historical color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (the palettes on [colorcombinations.org](https://colorcombinations.org/)), and from any color it derives a shade, a highlight or an alternative. Since a chat can't show color, Froopyland writes each palette as an HTML page into the folder you name, usually inside the project it's for, and Claude publishes that page as an artifact for you to look at.
+**Chevreul** is an MCP server for picking colors. It serves the 348 historical color combinations from Sanzo Wada's *A Dictionary of Color Combinations* (the palettes on [colorcombinations.org](https://colorcombinations.org/)), and from any color it derives a shade, a highlight or an alternative. Since a chat can't show color, Chevreul writes each palette as an HTML page into the folder you name, usually inside the project it's for, and Claude publishes that page as an artifact for you to look at.
 
 ## Motivation
 
-More times than not, when developing frontend applications, I find myself needing a color palette, and then a shade, a highlight or an alternative of a color in it. Froopyland started as a terminal tool for the second half of that. As an MCP server it does both from any Claude session: start from one of Wada's combinations, which have aged remarkably well, and fine-tune from there without opening a browser full of logins and ads.
+More times than not, when developing frontend applications, I find myself needing a color palette, and then a shade, a highlight or an alternative of a color in it. Chevreul started as a terminal tool for the second half of that. As an MCP server it does both from any Claude session: start from one of Wada's combinations, which have aged remarkably well, and fine-tune from there without opening a browser full of logins and ads.
 
 ## Name
 
@@ -36,19 +36,19 @@ Claude finds the combinations and calls `render_palette` with the folder as an a
 
 ## Installation
 
-Froopyland needs [uv](https://docs.astral.sh/uv/). Clone the repository:
+Chevreul needs [uv](https://docs.astral.sh/uv/). Clone the repository:
 
 ```bash
-git clone https://github.com/vanesterik/froopyland.git
+git clone https://github.com/vanesterik/chevreul.git
 ```
 
 Then register it with Claude Code for every project, using the absolute path of your clone:
 
 ```bash
-claude mcp add --scope user froopyland -- uv --directory /absolute/path/to/froopyland run froopyland
+claude mcp add --scope user chevreul -- uv --directory /absolute/path/to/chevreul run chevreul
 ```
 
-Start a new Claude session and run `/mcp` to check that Froopyland is connected.
+Start a new Claude session and run `/mcp` to check that Chevreul is connected.
 
 ## Development
 
@@ -59,13 +59,13 @@ task format    # uv run ruff format
 task inspect   # open the server in the MCP Inspector
 ```
 
-The color math in `src/froopyland/colors.py` is a port of the original Go version. `tests/data/go_golden.json` holds that version's output, so the tests prove the port gives the same colors.
+The color math in `src/chevreul/colors.py` is a port of the original Go version. `tests/data/go_golden.json` holds that version's output, so the tests prove the port gives the same colors.
 
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-The color data comes from [dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) by Matt DesLauriers, MIT licensed; see [`src/froopyland/data/LICENSE-colors.md`](src/froopyland/data/LICENSE-colors.md).
+The color data comes from [dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations) by Matt DesLauriers, MIT licensed; see [`src/chevreul/data/LICENSE-colors.md`](src/chevreul/data/LICENSE-colors.md).
 
 ## Acknowledgements
 

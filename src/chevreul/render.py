@@ -18,7 +18,7 @@ from importlib.resources import files
 from itertools import combinations
 from string import Template
 
-from froopyland.colors import (
+from chevreul.colors import (
     ColorMode,
     ContrastGrade,
     contrast_ratio,
@@ -246,5 +246,5 @@ def render_palette(
 
 @cache
 def _page() -> Template:
-    template = files("froopyland").joinpath("templates/palette.html")
+    template = files("chevreul").joinpath("templates/palette.html")
     return Template(template.read_text(encoding="utf-8"))

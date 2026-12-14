@@ -1,4 +1,4 @@
-"""Froopyland as an MCP server.
+"""Chevreul as an MCP server.
 
 Tools to pick colors from Sanzo Wada's 348 color combinations, derive hue,
 chroma and lightness ranges from any color, and render a palette page that a
@@ -16,11 +16,11 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 
-from froopyland import render, wada
-from froopyland.colors import ColorMode, get_range, is_dark_color, normalize_hex
+from chevreul import render, wada
+from chevreul.colors import ColorMode, get_range, is_dark_color, normalize_hex
 
 INSTRUCTIONS = """\
-Froopyland picks colors from Sanzo Wada's "A Dictionary of Color Combinations"
+Chevreul picks colors from Sanzo Wada's "A Dictionary of Color Combinations"
 (159 named colors, 348 combinations of two to four colors) and derives shades and
 alternatives from any color.
 
@@ -35,7 +35,7 @@ palette belongs to it (say <project>/docs/palettes/<name>), otherwise a scratch
 folder. It writes index.html there. Then publish that index.html as an artifact
 when your client can, and give the user the link and the file's path."""
 
-mcp = MCPServer("froopyland", instructions=INSTRUCTIONS)
+mcp = MCPServer("chevreul", instructions=INSTRUCTIONS)
 
 _READ_ONLY = ToolAnnotations(
     read_only_hint=True, idempotent_hint=True, open_world_hint=False
@@ -190,7 +190,7 @@ def _write_page(out_dir: Path, page: str) -> Path:
     target = out_dir / "index.html"
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
-        with TemporaryDirectory(dir=out_dir, prefix=".froopyland-") as tmp:
+        with TemporaryDirectory(dir=out_dir, prefix=".chevreul-") as tmp:
             staged = Path(tmp) / "index.html"
             staged.write_text(page, encoding="utf-8")
             os.replace(staged, target)

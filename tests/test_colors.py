@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from froopyland.colors import (
+from chevreul.colors import (
     ColorMode,
     ContrastGrade,
     contrast_ratio,
