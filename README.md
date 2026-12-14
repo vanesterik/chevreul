@@ -8,7 +8,7 @@ More times than not, when developing frontend applications, I find myself needin
 
 ## Name
 
-The name **Froopyland** is an episode in the TV show *Rick and Morty*. In the episode, Rick takes Beth to one of his earlier creations, an artificially generated world called **Froopyland** which he created to sequester Beth, who clearly showed strong psychotic tendencies as a child, and protect their neighborhood. It sounds a bit bleak, but the episode is actually a very funny and entertaining one. The world is very colorful and vibrant, which is why I thought it would be a good name for this project.
+The project is named after [Michel Eugène Chevreul](https://en.wikipedia.org/wiki/Michel_Eug%C3%A8ne_Chevreul) (1786–1889), a French chemist who spent much of his very long life studying color. As director of dyeing at the Gobelins tapestry works in Paris, he looked into complaints that some dyes looked dull. He found that the cause wasn't the chemistry but the colors next to them: a color changes depending on what surrounds it. He published his findings in 1839 as *De la loi du contraste simultané des couleurs* (*The Law of Simultaneous Contrast of Colours*), a study of how colors behave in combination, and the Impressionists, Seurat and generations of designers built on it. A tool for choosing which colors go together seemed like a fitting place for his name.
 
 ## What it can do
 
@@ -69,4 +69,4 @@ The color data comes from [dictionary-of-colour-combinations](https://github.com
 
 - Sanzo Wada (1883–1967), for *A Dictionary of Color Combinations* (*Haishoku Sōkan*).
 - [colorcombinations.org](https://colorcombinations.org/) and Matt DesLauriers' dataset, for making the combinations easy to use.
-- [Rick and Morty](https://rickandmorty.fandom.com/wiki/Froopyland), for the inspiration behind the name.
+- Michel Eugène Chevreul (1786–1889), for the name and for *The Law of Simultaneous Contrast of Colours*.
